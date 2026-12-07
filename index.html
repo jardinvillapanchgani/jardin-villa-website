@@ -7,87 +7,117 @@
 <meta name="description" content="Jardin Villa is a private 4-bedroom villa in Panchgani with an infinity pool, valley-facing balconies, lawn, gazebo and a 24/7 caretaker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f5f3;--ink:#10202b;--muted:#4c5f68;--line:#cbd8d3;--surface:#e4ece8;--pool:#17709f;--lamp:#f0b24a;--pine:#1f3d33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a20;--ink:#e9efec;--muted:#9db0b7;--line:#25373f;--surface:#14252d;--pool:#5db8e6;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1a20;--ink:#e9efec;--muted:#9db0b7;--line:#25373f;--surface:#14252d;--pool:#5db8e6;color-scheme:dark}
+:root{--bg:#eef3f1;--ink:#0f1f2a;--muted:#4b5e68;--line:#c9d7d2;--surface:#e1ebe7;--pool:#126a97;--lamp:#f0b24a;--pine:#1d3a31;--night:#0c1a26;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1920;--ink:#e9efec;--muted:#9db0b7;--line:#25373f;--surface:#13242c;--pool:#5db8e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1920;--ink:#e9efec;--muted:#9db0b7;--line:#25373f;--surface:#13242c;--pool:#5db8e6;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Figtree,system-ui,sans-serif}
-h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.12;margin:0}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
-.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-section{padding:5rem 0}
-h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:1.2rem}
-.btn{display:inline-block;padding:.85rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:600}
+.wrap{width:min(1140px,100% - 2.5rem);margin-inline:auto}
+section{padding:6rem 0}
+h2{font-size:clamp(2.2rem,5.5vw,3.6rem);margin-bottom:1.4rem}
+.btn{display:inline-block;padding:.9rem 1.6rem;border-radius:999px;font:600 1rem Figtree,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,filter .2s}
 .btn.main{background:var(--lamp);color:#1a1405}
-.btn.ghost{border-color:rgba(255,255,255,.7);color:#fff}
-.btn:hover{filter:brightness(1.08)}
-
-.hero{position:relative;min-height:min(94vh,860px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:#0b1620;isolation:isolate}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,16,24,.55) 0%,rgba(8,16,24,0) 30%,rgba(8,16,24,.82) 100%)}
-nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;gap:1rem}
-.brand{font-family:"Young Serif",Georgia,serif;font-size:1.35rem;text-decoration:none}
-nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+.btn.ghost{border-color:rgba(255,255,255,.75);color:#fff;backdrop-filter:blur(4px)}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:var(--night);isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:settle 2.4s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,16,24,.6) 0%,rgba(8,16,24,.05) 28%,rgba(8,16,24,.55) 62%,rgba(8,16,24,.92) 100%)}
+@keyframes settle{from{transform:scale(1.08);opacity:.6}to{transform:scale(1);opacity:1}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 0;gap:1rem}
+.brand{font:600 1.7rem "Cormorant Garamond",Georgia,serif;text-decoration:none}
+nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;font-size:.95rem}
 nav a{text-decoration:none}
 nav ul a:hover{color:var(--lamp)}
-.hero-copy{padding-bottom:3.5rem;max-width:44rem}
-.hero h1{font-size:clamp(2.6rem,8vw,5.2rem);margin-bottom:1rem}
-.hero p{font-size:1.2rem;margin:0 0 1.8rem;max-width:34rem}
+.hero-copy{padding-bottom:4.5rem;max-width:46rem}
+.hero h1{font-size:clamp(4rem,15vw,9rem);line-height:.9;margin-bottom:1.4rem;letter-spacing:-.01em}
+.hero h1 span{display:block;font-style:italic;font-weight:500;font-size:.5em;color:var(--lamp);margin-top:.15em}
+.hero p{font-size:1.2rem;margin:0 0 1.4rem;max-width:33rem}
+.cta .btn,.bar .btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.15rem;line-height:1.15;min-height:3.8rem;padding:.6rem 1.6rem}
+.btn small{font-size:.82rem;font-weight:500;opacity:.92}
+.btn b{font-weight:800;font-size:1.12rem;letter-spacing:.02em;white-space:nowrap}
+.cta .btn{min-width:14rem}
+.hero .cta{margin-top:.2rem}
+.contact-line{margin:0 0 .4rem;color:var(--ink)}
+.contact-line b{font-weight:800}
+.hero p.rate{font-size:.98rem;margin:0 0 1.8rem;opacity:.92}
+.rate b{color:var(--lamp);font-size:1.15rem}
 .cta{display:flex;gap:.8rem;flex-wrap:wrap}
-
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
-.facts div{padding:1.6rem 1.2rem;border-left:1px solid var(--line)}
+.facts div{padding:2rem 1.4rem;border-left:1px solid var(--line)}
 .facts div:first-child{border-left:0;padding-left:0}
-.facts strong{display:block;font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:1.25rem}
+.facts strong{display:block;font:600 1.7rem "Cormorant Garamond",Georgia,serif;color:var(--pool)}
 .facts span{color:var(--muted);font-size:.95rem}
-
-.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
-.about p{margin:0 0 1rem;max-width:36rem}
-.note{background:var(--surface);border-left:4px solid var(--pool);padding:1.2rem 1.4rem;border-radius:0 8px 8px 0}
-.note h3{font-size:1.2rem;margin-bottom:.5rem}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:4rem;align-items:start}
+.about p{margin:0 0 1.1rem;max-width:37rem;font-size:1.08rem}
+.note{background:var(--pine);color:#eaf2ee;padding:1.8rem;border-radius:18px 18px 18px 4px}
+.note h3{font-size:1.6rem;margin-bottom:.7rem;color:var(--lamp)}
 .note ul{margin:0;padding-left:1.1rem}
-
-.masonry{columns:3 260px;column-gap:12px}
-.g{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid;border-radius:6px;overflow:hidden}
-.g img{display:block;width:100%;height:auto;transition:transform .4s}
-.g:hover img{transform:scale(1.03)}
+.day{background:var(--night);color:#eaf0ee}
+.day h2{color:#fff}
+.day ol{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem;border-top:2px solid rgba(240,178,74,.5)}
+.day li{position:relative;padding-top:1.8rem}
+.day li::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--lamp);box-shadow:0 0 18px 4px rgba(240,178,74,.55)}
+.day h3{font-size:2rem;color:var(--lamp);margin-bottom:.6rem}
+.day li p{margin:0;color:#c9d6dc}
+.masonry{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:230px;gap:10px}
+.g{display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden}
+.g:nth-child(1){grid-column:span 2;grid-row:span 2}
+.g:nth-child(8){grid-column:span 2}
+.g img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.g:hover img{transform:scale(1.05)}
 dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:92vh;overflow:visible}
-dialog::backdrop{background:rgba(5,10,14,.88)}
-dialog img{display:block;max-width:96vw;max-height:88vh;border-radius:6px}
+dialog::backdrop{background:rgba(5,10,14,.9)}
+dialog img{display:block;max-width:96vw;max-height:88vh;border-radius:10px}
 dialog button{position:absolute;top:-2.6rem;right:0;background:none;border:0;color:#fff;font:600 1rem Figtree,sans-serif;cursor:pointer}
-
-.amen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2.6rem 3rem}
-.amen h3{font-size:1.3rem;margin-bottom:.6rem;color:var(--pool)}
+.amen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2.8rem 3rem}
+.amen h3{font-size:1.8rem;margin-bottom:.6rem;color:var(--pool)}
 .amen ul{list-style:none;margin:0;padding:0}
 .amen li{padding:.55rem 0;border-bottom:1px solid var(--line)}
 .amen li small{color:var(--muted)}
-
-.book{background:var(--pine);color:#f1f5f3}
-.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.loc{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:center}
+.loc p{margin:0 0 1rem;max-width:30rem;font-size:1.08rem}
+.loc address{font-style:normal;color:var(--muted);margin-bottom:1.6rem}
+.loc .btn.main{color:#1a1405}
+.map{width:100%;height:380px;border:0;border-radius:18px;background:var(--surface)}
+@media (max-width:760px){.loc{grid-template-columns:1fr;gap:1.8rem}.map{height:300px}}
+.book{background:linear-gradient(160deg,var(--pine),#12271f);color:#f1f5f3}
+.book h2{color:#fff}
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 .book p{max-width:30rem}
-form{display:grid;gap:.9rem}
+form{display:grid;gap:.9rem;background:rgba(255,255,255,.07);padding:1.8rem;border-radius:18px;border:1px solid rgba(255,255,255,.18)}
 label{display:grid;gap:.3rem;font-size:.95rem}
-input{font:inherit;padding:.75rem .9rem;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;width:100%}
+input{font:inherit;padding:.8rem .95rem;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;width:100%}
 input::placeholder{color:rgba(255,255,255,.6)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
 #phoneNote{font-size:.9rem;color:#ffd98f;margin:0}
-footer{padding:2rem 0;color:var(--muted);font-size:.9rem}
-
+footer{padding:2.2rem 0;color:var(--muted);font-size:.9rem}
+.bar{display:none}
 @media (max-width:760px){
- section{padding:3.5rem 0}
+ section{padding:4rem 0}
  nav ul{display:none}
+ .hero-copy{padding-bottom:3rem}
  .facts{grid-template-columns:1fr 1fr}
  .facts div:nth-child(3){border-left:0;padding-left:0}
  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
  .about,.book .wrap{grid-template-columns:1fr;gap:2rem}
- .masonry{columns:2 140px;column-gap:8px}
- .g{margin-bottom:8px}
+ .day ol{grid-template-columns:1fr;gap:2rem;border-top:0;border-left:2px solid rgba(240,178,74,.5);padding-left:1.6rem}
+ .day li{padding-top:0}
+ .day li::before{top:6px;left:calc(-1.6rem - 9px)}
+ .masonry{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:8px}
+ .g:nth-child(8){grid-column:auto}
+ body{padding-bottom:4.6rem}
+ .bar{display:flex;gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom,0px));background:rgba(12,26,38,.94);backdrop-filter:blur(8px)}
+ .bar .btn{flex:1;min-width:0;min-height:3.4rem;padding:.5rem .4rem}
+ .bar .btn b{font-size:1rem}
+ .cta .btn{flex:1 1 100%}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.g img{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img{animation:none}.g img,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -99,18 +129,21 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem}
       <a class="brand" href="#top">Jardin Villa</a>
       <ul>
         <li><a href="#stay">The villa</a></li>
+        <li><a href="#day">A day here</a></li>
         <li><a href="#gallery">Photos</a></li>
         <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#location">Location</a></li>
         <li><a href="#book">Enquire</a></li>
       </ul>
     </nav>
   </div>
   <div class="wrap hero-copy" id="top">
-    <h1>Jardin Villa, Panchgani</h1>
+    <h1>Jardin Villa<span>Panchgani</span></h1>
     <p>A private four-bedroom villa on the hillside, with an infinity pool and balconies that look out over the valley.</p>
+    <p class="rate"><b>4.3 ★</b> on Google, from 25 guest reviews</p>
     <div class="cta">
-      <a class="btn main js-wa" href="#book">Enquire on WhatsApp</a>
-      <a class="btn ghost" href="#gallery">See photos</a>
+      <a class="btn main js-wa" href="#book"><b>Enquire on WhatsApp</b></a>
+      <a class="btn ghost" href="#gallery"><b>See photos</b></a>
     </div>
   </div>
 </header>
@@ -128,7 +161,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem}
     <div>
       <h2>Your own villa above the valley</h2>
       <p>Jardin Villa is a whole-house stay in Panchgani. Wake up to the valley from your balcony, spend the afternoon by the infinity pool, and end the day around a bonfire on the lawn.</p>
-      <p>There is a large living room, a dining table for six, a kitchen you can use for tea and coffee, and a caretaker on site who can cook meals for you. Parking, Wi-Fi and power backup are included.</p>
+      <p>There is a large living room, a dining table for six, a kitchen you can use for tea and coffee, and a caretaker on site who can cook meals for you. Parking, Wi-Fi and power backup are included. The villa is 150 metres from the Panchgani–Mahabaleshwar highway.</p>
     </div>
     <aside class="note">
       <h3>Available at an extra charge</h3>
@@ -141,7 +174,18 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem}
   </div>
 </section>
 
-<section id="gallery" style="padding-top:0">
+<section class="day" id="day">
+  <div class="wrap">
+    <h2>A day at the villa</h2>
+    <ol>
+      <li><h3>Morning</h3><p>Tea or coffee on the balcony while the valley clears. Breakfast cooked by the caretaker, if you ask for it.</p></li>
+      <li><h3>Afternoon</h3><p>The infinity pool is yours alone. Cricket and badminton on the lawn, or a nap in the shade.</p></li>
+      <li><h3>Evening</h3><p>Lights come on around the gazebo. Set up a bonfire or barbecue, and put on karaoke.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="gallery">
   <div class="wrap">
     <h2>Take a look around</h2>
     <div class="masonry">
@@ -229,14 +273,26 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem}
   </div>
 </section>
 
+<section id="location">
+  <div class="wrap loc">
+    <div>
+      <h2>Easy to find, just off the highway</h2>
+      <p>Jardin Villa is only 150 metres from the Panchgani–Mahabaleshwar highway, so you reach the villa quickly and still get a quiet hilltop stay.</p>
+      <address>Jardin Villa, Taighat, Panchgani,<br>Maharashtra 412805</address>
+      <a class="btn main" href="https://maps.app.goo.gl/s3PwGG6Q8DgRMSeu7" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+    <iframe class="map" title="Map showing the location of Jardin Villa in Panchgani" src="https://www.google.com/maps?q=WQCH%2BJ5P%20Jardin%20Villa%20Panchgani&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+</section>
+
 <section class="book" id="book">
   <div class="wrap">
     <div>
       <h2>Plan your stay</h2>
       <p>Tell us your dates and group size and we will reply with availability and rates.</p>
       <div class="cta" style="margin-top:1.4rem">
-        <a class="btn main js-wa" href="#book">WhatsApp us</a>
-        <a class="btn ghost js-call" href="#book">Call now</a>
+        <a class="btn main js-wa" href="#book"><b>WhatsApp us</b></a>
+        <a class="btn ghost js-call" href="#book"><small>Call now</small><b>+91 70212 13027</b></a>
       </div>
       <p id="phoneNote" hidden>Phone number to be added.</p>
     </div>
@@ -253,7 +309,9 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem}
 </section>
 </main>
 
-<footer><div class="wrap">© Jardin Villa, Panchgani · jardinvilla.in</div></footer>
+<footer><div class="wrap"><p class="contact-line">Call or WhatsApp: <b>+91 70212 13027</b></p>© Jardin Villa, Panchgani · jardinvilla.in</div></footer>
+
+<div class="bar"><a class="btn main js-wa" href="#book"><b>WhatsApp us</b></a><a class="btn ghost js-call" href="#book"><small>Call now</small><b>+91 70212 13027</b></a></div>
 
 <dialog id="lb"><button type="button" id="lbx">Close</button><img alt=""></dialog>
 
